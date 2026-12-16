@@ -1,6 +1,8 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { AddCategoryRequest } from '../models/category.model';
+import { environment } from '../../../../environments/environment';
+
+import { AddCategoryRequest, Category } from '../models/category.model';
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +11,7 @@ export class CategoryService {
 
   // Injecting the HTTP client to make API calls and setting the base URL for the API
   private http = inject(HttpClient);
-  private apiBaseUrl = 'https://localhost:7242';
+  private apiBaseUrl = environment.apiBaseUrl;
 
   // Set the call status signal to be used in the component to show the status of the API call
 
@@ -18,6 +20,8 @@ export class CategoryService {
   addCategory(category: AddCategoryRequest) {
     this.addCategoryStatus.set('loading');
     
+// This is a post call
+
     this.http.post<void>(`${this.apiBaseUrl}/api/categories`, category).subscribe({
       next: () => {
         this.addCategoryStatus.set('success');
@@ -27,4 +31,10 @@ export class CategoryService {
       },
     });
   }
+
+  // This is a get call from the API to get all the categories and return it as a resource to be used in the component
+  getAllCategories() {
+    return httpResource<Category[]>(() => `${this.apiBaseUrl}/api/categories`);
+  }
 }
+

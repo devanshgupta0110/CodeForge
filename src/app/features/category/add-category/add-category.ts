@@ -1,4 +1,5 @@
 import { Component, effect, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CategoryService } from '../services/category-service';
 import { AddCategoryRequest } from '../models/category.model';
@@ -11,12 +12,14 @@ import { AddCategoryRequest } from '../models/category.model';
 })
 export class AddCategory {
 
+  private router = inject(Router);
   constructor() {
 
       effect(() => {
        // Redirect to category list page or show success message
       if (this.categoryService.addCategoryStatus() === 'success') {
-        console.log('Category added successfully');
+        this.categoryService.addCategoryStatus.set('idle');
+        this.router.navigate(['/admin/categories']);
         // Show error message to the user
       } else if (this.categoryService.addCategoryStatus() === 'error') {
         console.error('Failed to add category');
@@ -34,6 +37,8 @@ export class AddCategory {
 
     if (status === 'success') {
       console.error('Success');
+
+      
 
       // Redirect back to category list page
     }

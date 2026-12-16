@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CategoryService } from '../services/category-service';
 
 @Component({
   imports: [RouterLink],
@@ -7,4 +8,21 @@ import { RouterLink } from '@angular/router';
   styleUrl: './category-list.css',
   templateUrl: './category-list.html',
 })
-export class CategoryList {}
+export class CategoryList {
+
+  private categoryService = inject(CategoryService);
+
+  private getAllCategoriesRef = this.categoryService.getAllCategories();
+
+  // readonly categoriesResource = this.categoryService.getAllCategories();
+
+  isLoading = this.getAllCategoriesRef.isLoading;
+
+  isError = this.getAllCategoriesRef.error;
+
+  value = this.getAllCategoriesRef.value;
+}
+
+
+
+
