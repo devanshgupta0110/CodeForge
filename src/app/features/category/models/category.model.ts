@@ -9,3 +9,7 @@ export interface Category{
     urlHandle: string;
 }
 
+export interface UpdateCategoryRequestDto{
+    name: string;
+    urlHandle: string;
+}

@@ -1,8 +1,8 @@
 import { HttpClient, httpResource } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, InputSignal, signal } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 
-import { AddCategoryRequest, Category } from '../models/category.model';
+import { AddCategoryRequest, Category, UpdateCategoryRequestDto } from '../models/category.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,6 +16,7 @@ export class CategoryService {
   // Set the call status signal to be used in the component to show the status of the API call
 
   addCategoryStatus = signal<'idle' | 'loading' | 'error' | 'success'>('idle');
+  updateCategoryStatus = signal<'idle' | 'loading' | 'error' | 'success'>('idle');
 
   addCategory(category: AddCategoryRequest) {
     this.addCategoryStatus.set('loading');
@@ -36,5 +37,31 @@ export class CategoryService {
   getAllCategories() {
     return httpResource<Category[]>(() => `${this.apiBaseUrl}/api/categories`);
   }
+
+  // Get category by Id
+  getCategoryById(id: InputSignal<string | undefined>) {
+  
+    // Use http resource with a signal to get the category by id and return it as a resource to be used in the component
+    return httpResource<Category>(() => {
+      const categoryId = id();
+      return categoryId ? `${this.apiBaseUrl}/api/categories/${categoryId}` : undefined;
+    });
+  
+  }
+
+  updateCategory(id: string, updateCategoryRequestDto: UpdateCategoryRequestDto) {
+    this.updateCategoryStatus.set('loading');
+
+    // Call the API to update the category by id and return the status of the API call to be used in the component
+    this.http.put<void>(`${this.apiBaseUrl}/api/categories/${id}`, updateCategoryRequestDto).subscribe({
+      next: () => {
+        this.updateCategoryStatus.set('success');
+      },
+      error: () => {
+        this.updateCategoryStatus.set('error');
+      },
+    });
+  }
 }
+
 
