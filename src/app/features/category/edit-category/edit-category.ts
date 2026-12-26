@@ -88,6 +88,22 @@ export class EditCategory {
    
     this.categoryService.updateCategory(this.id()!, updateCategoryRequestDto);
 }
+
+deleteCategory() {
+  const id = this.id();
+  if(!id) {
+    return;
+  }
+
+  this.categoryService.deleteCategory(id).subscribe({
+    next: () => {
+      this.router.navigate(['/admin/categories']);
+    },
+    error: () => {
+      console.error('Error deleting category');
+    },
+  });
+}
 }
 
 

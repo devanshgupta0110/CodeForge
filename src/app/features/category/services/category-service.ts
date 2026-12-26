@@ -3,6 +3,7 @@ import { inject, Injectable, InputSignal, signal } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 
 import { AddCategoryRequest, Category, UpdateCategoryRequestDto } from '../models/category.model';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -61,6 +62,10 @@ export class CategoryService {
         this.updateCategoryStatus.set('error');
       },
     });
+  }
+
+  deleteCategory(id: string) : Observable<void> {
+   return this.http.delete<void>(`${this.apiBaseUrl}/api/categories/${id}`);
   }
 }
 
